@@ -166,7 +166,7 @@
                 <td>${policy.premiumAmount}</td>
                 <td>${policy.coverageDetails}</td>
                 <td><a href="./AdminServlet?mode=delete&id=${policy.policyId}" style="background-color:#f44336; color:white;">DELETE</a></td>
-                <td><a href="addpolicy.jsp?mode=update&id=${policy.policyId}" style="background-color:#ff9800; color:white;">Edit</a></td>
+                <td><a href="./AdminServlet?mode=edit&id=${policy.policyId}" style="background-color:#ff9800; color:white;">Edit</a></td>
             </tr>
             </c:forEach>
         </tbody>
