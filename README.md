@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Maven Build](https://github.com/AnkitCheripally/InsuRisk/actions/workflows/maven-build.yml/badge.svg)](https://github.com/AnkitCheripally/InsuRisk/actions/workflows/maven-build.yml)
 
-An individual B.Tech major project by Ankit Cheripally. This is a personal/academic project — it is not affiliated with, endorsed by, or built for my employer.
+Built by Ankit Cheripally as an independent project. It is not affiliated with, endorsed by, or built for my employer.
 
 Published in IJARCS (2025).
 
@@ -51,7 +51,7 @@ Honest limits: it talks to the EIP-1193 provider (`window.ethereum`) directly �
 | Customer | `customer.jsp` / `login.jsp` / `register.jsp` | Register, log in (Customer ID or email), buy policies, view my policies/details, update info |
 | Admin | `adminlogin.jsp` → `admin.jsp` | Policy CRUD (`add`/`edit`/`delete`, including `editPolicy.jsp`), list customers, list expired-policy purchases |
 
-Passwords are Base64-encoded at rest in this academic prototype — that is not production hashing. See [SECURITY.md](SECURITY.md); upgrading to BCrypt is tracked in issue #8.
+Passwords are Base64-encoded at rest in this prototype — that is not production hashing. See [SECURITY.md](SECURITY.md); upgrading to BCrypt is tracked in issue #8.
 
 ## Tech stack
 
@@ -143,7 +143,7 @@ GitHub Actions ([`.github/workflows/maven-build.yml`](.github/workflows/maven-bu
 - Passwords are Base64-encoded, not hashed. Prototype only; BCrypt upgrade tracked in issue #8.
 - No automated tests yet, despite JUnit being declared in the POM. CI therefore verifies compilation/packaging only.
 - Jersey 1.x is legacy. A modernisation path would be Jersey 2/3 with `jakarta.*`, or Spring Boot — out of scope for this snapshot.
-- No CSRF protection or HTTPS enforcement; session handling is basic, as in the original coursework.
+- No CSRF protection or HTTPS enforcement; session handling is basic, as originally built.
 - The MetaMask hook has no smart contract, no server-side transaction verification, and a placeholder exchange rate. Demo-grade by design.
 
 ## Contributing, security, license
@@ -154,4 +154,4 @@ GitHub Actions ([`.github/workflows/maven-build.yml`](.github/workflows/maven-bu
 
 ## Author
 
-Ankit Cheripally — individual B.Tech major project, SNIST (2021–2025).
+Ankit Cheripally — independent project.
