@@ -180,7 +180,7 @@ WTP/M2E), Apache Tomcat v9.0 registered in Eclipse, MySQL 8 running.
 ## Known limitations (honest list)
 
 - Base64 "encoding" of passwords — prototype only; use BCrypt/Argon2 in production ([SECURITY.md](SECURITY.md)).
-- No automated tests ship yet; several JSP/pretend-flow rough edges remain from the original coursework code (e.g. `AdminServlet` forwards to `editPolicy.jsp`, which does not exist).
+- No automated tests ship yet; a few original coursework rough edges remain (the missing `editPolicy.jsp` is fixed on branch `fix/edit-policy-jsp`).
 - Jersey is 1.x (legacy); a modernisation path is Jersey 2/3 + `jakarta.*`, or Spring Boot — out of scope for this snapshot.
 - No CSRF protection, no HTTPS enforcement, session handling is cookie/basic as in the original.
 

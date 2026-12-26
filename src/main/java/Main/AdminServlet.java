@@ -148,6 +148,21 @@ public class AdminServlet extends HttpServlet {
     }
 
     private void editPolicy(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
+        // Navigation (no form fields yet): open the edit form pre-filled.
+        // Reached from admin.jsp: AdminServlet?mode=edit&id=<policyId>
+        if (request.getParameter("pname") == null && request.getParameter("pamount") == null) {
+            String idParam = request.getParameter("pid") != null ? request.getParameter("pid") : request.getParameter("id");
+            try {
+                InsurancePolicy existing = dbManager.getPolicyById(Integer.parseInt(idParam));
+                if (existing == null) throw new NumberFormatException("unknown policy");
+                request.setAttribute("policy", existing);
+                request.getRequestDispatcher("editPolicy.jsp").forward(request, response);
+            } catch (Exception e) {
+                request.setAttribute("errorMessage", "Invalid policy ID provided.");
+                request.getRequestDispatcher("admin.jsp").include(request, response);
+            }
+            return;
+        }
         int id = Integer.parseInt(request.getParameter("pid"));
         String name = request.getParameter("pname");
         String amountParam = request.getParameter("pamount");
