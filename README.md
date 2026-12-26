@@ -7,6 +7,7 @@
 [![MySQL](https://img.shields.io/badge/MySQL-8.0.33-4479A1.svg)](https://www.mysql.com/)
 [![JSP](https://img.shields.io/badge/JSP-Servlet%20%7C%20JSTL%201.2-green.svg)](#tech-stack)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Maven Build](https://github.com/AnkitCheripally/InsuRisk/actions/workflows/maven-build.yml/badge.svg)](https://github.com/AnkitCheripally/InsuRisk/actions/workflows/maven-build.yml)
 
 > **InsuRisk: Revolutionizing Insurance with Crypto-Powered Transactions** — B.Tech Major Project by **Ankit Cheripally**.
 > Peer-reviewed and accepted in **IJARCS, Volume 16, Issue III (May–June 2025), Paper ID: 7240**.
