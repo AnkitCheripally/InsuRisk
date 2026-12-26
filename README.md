@@ -35,7 +35,7 @@ Classic MVC: JSP views, `@WebServlet` controllers, and a Jersey (JAX-RS 1.x) RES
 
 ### MetaMask payment hook (`src/main/webapp/js/web3-pay.js`)
 
-This is on `main` and wired into the buy-policy forms as progressive enhancement:
+Requires the MetaMask browser extension: when it is installed, buying a policy automatically opens the MetaMask payment popup for approval; without the extension, the standard purchase flow continues.
 
 - **No wallet** (`window.ethereum` absent): the purchase proceeds exactly as the standard form POST.
 - **Wallet present, no recipient configured** on the form (`data-web3-recipient`): the account connects, its address is shown, and the standard purchase continues. This is the default state as shipped — a demo connect, not a payment.
