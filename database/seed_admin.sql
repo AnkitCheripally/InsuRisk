@@ -14,5 +14,5 @@ USE insurance_db;
 
 -- Step 3: Insert initial Admin account (username: admin, password: admin [Base64])
 -- Admin login uses Admin ID ADM45812 + password "admin".
-INSERT INTO admins (admin_id, username, password)
+INSERT IGNORE INTO admins (admin_id, username, password)
 VALUES ('ADM45812', 'admin', 'YWRtaW4=');

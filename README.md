@@ -120,7 +120,9 @@ shared `navbar.jsp` / `footer.jsp` and catalogue pages `lifeInsurance.jsp`,
 insuranceMavenJerseyServer1/
 ├── pom.xml                                   # WAR, finalName=insuranceMavenJerseyServer1
 ├── database/
-│   └── seed_admin.sql                        # CREATE DATABASE + 1 admin INSERT (no CREATE TABLE!)
+│   └── seed_admin.sql                        # CREATE DATABASE + 1 admin INSERT IGNORE (no CREATE TABLE!)
+├── scripts/
+│   └── setup.ps1 · setup.sh                  # 1-command preflight (Java/Maven/MySQL/db.properties/DB)
 ├── src/main/
 │   ├── java/
 │   │   ├── Annotations/                      # @ClassMetadata, @Column, ReflectiveClass
@@ -137,6 +139,14 @@ insuranceMavenJerseyServer1/
 ├── CONTRIBUTING.md · SECURITY.md · LICENSE (MIT)
 └── README.md
 ```
+
+## ⚡ Quick Start (1-Command Setup)
+
+Clone the repo, then run the preflight script for your OS — Windows (PowerShell):
+`.\scripts\setup.ps1` · macOS/Linux: `chmod +x scripts/setup.sh && ./scripts/setup.sh`
+(optional `--seed-admin` / `-SeedAdmin` also seeds the first admin once Tomcat has run, and `--dry-run` / `-DryRun` previews without changing anything).
+
+The script checks your Java (JDK 8+) and Maven installations, verifies MySQL 8 is running on port 3306, interactively writes your git-ignored `src/main/resources/db.properties`, and safely creates the empty `insurance_db` database. Once Tomcat starts, InsuRisk's Java Reflection engine (`ReflectionManager`) automatically creates all tables (`customers`, `policies`, `admins`, `purchases`) — the script never creates tables by hand. Manual Eclipse steps follow below for IDE users.
 
 ## Quick start (Eclipse + Tomcat 9 + MySQL 8)
 
