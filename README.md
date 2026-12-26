@@ -24,11 +24,12 @@ and expired purchases. Two ideas distinguish the project:
    generates/evolves the MySQL tables itself (see below).
 2. **A Web3 payment design from the published paper** — the IJARCS paper designs
    crypto-powered (Ethereum/MetaMask) policy transactions on top of this Web2
-   core. ⚠️ *Accuracy note:* this repository snapshot contains **no Web3.js /
-   MetaMask code**; the working code is the Servlet/JSP + Jersey + JDBC core.
-   The MetaMask/Ganache integration described in the paper is the documented
-   extension point (see [Quick start](#quick-start-eclipse--tomcat-9--mysql-8)
-   step 8), not shipped code, and is not claimed as implemented here.
+   core. ⚠️ *Accuracy note:* `main` contains **no Web3.js / MetaMask code**; the
+   working code is the Servlet/JSP + Jersey + JDBC core. A non-breaking
+   MetaMask hook implementing the paper's flow (`js/web3-pay.js`: `window.ethereum`
+   connect + `eth_sendTransaction` on purchase, graceful fallback when no wallet
+   is present) lives on branch **`feature/metamask-web3`** pending review — see
+   also [Quick start](#quick-start-eclipse--tomcat-9--mysql-8) step 8.
 
 ## Architecture highlights
 

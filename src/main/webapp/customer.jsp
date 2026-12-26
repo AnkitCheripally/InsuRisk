@@ -106,9 +106,13 @@
                             <td>${policy.premiumAmount}</td>
                             <td>${policy.coverageDetails}</td>
                             <td>
-                                <form action="main" method="post">
+                                <%-- Web3 hook: see js/web3-pay.js. Set data-web3-recipient to the
+                                     insurer wallet address to enable ETH premium payment via MetaMask;
+                                     empty = connect-only demo, no wallet = normal purchase. --%>
+                                <form action="main" method="post" class="web3-buy-form" data-web3-recipient="">
                                     <input type="hidden" name="mode" value="buy_policy">
                                     <input type="hidden" name="policyId" value="${policy.policyId}">
+                                    <input type="hidden" name="premiumAmount" value="${policy.premiumAmount}">
                                     <button type="submit" class="btn btn-primary">
                                         Buy Policy
                                     </button>
@@ -131,6 +135,7 @@
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/web3-pay.js"></script>
     <jsp:include page="footer.jsp" />
 </body>
 </html>
