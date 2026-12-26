@@ -1,0 +1,30 @@
+# Build output
+target/
+*.war
+*.class
+
+# Local configuration / secrets (never commit — copy db.properties.example)
+src/main/resources/db.properties
+.env
+*.log
+
+# Local data files
+data/
+src/main/java/UserDataFile/credentials
+
+# Eclipse / IDE
+.metadata/
+Servers/
+RemoteSystemsTempFiles/
+.project
+.classpath
+.settings/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+*.swp
+.idea/
+*.iml
