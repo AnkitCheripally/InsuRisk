@@ -1,4 +1,4 @@
-# InsuRisk — Insurance Management System
+# InsuRisk, an insurance management system in Java
 
 [![Java](https://img.shields.io/badge/Java-8-orange.svg)](https://www.oracle.com/java/technologies/javase/javase8-archives.html)
 [![Maven](https://img.shields.io/badge/Maven-WAR%20build-C71A36.svg)](pom.xml)
@@ -8,25 +8,25 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Maven Build](https://github.com/AnkitCheripally/InsuRisk/actions/workflows/maven-build.yml/badge.svg)](https://github.com/AnkitCheripally/InsuRisk/actions/workflows/maven-build.yml)
 
-Built by Ankit Cheripally as an independent project. It is not affiliated with, endorsed by, or built for my employer.
+I built InsuRisk on my own. It has nothing to do with my employer. A paper on it was published in IJARCS in 2025.
 
-Published in IJARCS (2025).
+
 
 ## What it does
 
 InsuRisk is a Java web application for selling and managing insurance policies. Customers self-register, log in, browse policies, buy them, and view or update their details. Admins manage the policy catalogue (add/edit/delete) and can see customers and expired purchases.
 
-Two things make it more than a standard CRUD exercise:
+The part I spent the most time on is the ORM. There is no Hibernate and no hand written schema. At startup the app reads annotations on the model classes and creates the MySQL tables itself. The purchase flow also has an optional MetaMask hook, explained under Architecture.
 
-1. **A custom Java Reflection auto-ORM.** No Hibernate/JPA and no hand-written schema. At startup the app inspects annotated model classes and generates the MySQL tables itself.
-2. **An optional MetaMask payment hook** on the purchase flow, implementing the payment design from the paper as progressive enhancement over the normal form POST (details and honest limits below).
+
+
 
 ## Architecture
 
 ### Custom Java Reflection Auto-ORM
 
 - `Annotations/ClassMetadata` (`tableName`) on a model class and `Annotations/Column` (`name`, `type`, `isPrimaryKey`, `isForeignKey`, `references`, `autoIncrement`, `unique`) on its fields are read at RUNTIME retention via `java.lang.reflect.Field`.
-- `DatabaseManager/ReflectionManager.createTable()` builds `CREATE TABLE IF NOT EXISTS …` DDL from those annotations — primary keys, `AUTO_INCREMENT`, `UNIQUE`, and foreign keys included.
+- `DatabaseManager/ReflectionManager.createTable()` builds `CREATE TABLE IF NOT EXISTS …` DDL from those annotations, primary keys, `AUTO_INCREMENT`, `UNIQUE`, and foreign keys included.
 - There is intentionally no `schema.sql`; the reflection engine owns the schema. The only manual SQL is the optional first-admin seed in [`database/seed_admin.sql`](database/seed_admin.sql).
 
 ### Web core
@@ -37,12 +37,12 @@ Classic MVC: JSP views, `@WebServlet` controllers, and a Jersey (JAX-RS 1.x) RES
 
 Requires the MetaMask browser extension: when it is installed, buying a policy automatically opens the MetaMask payment popup for approval; without the extension, the standard purchase flow continues.
 
-- **No wallet** (`window.ethereum` absent): the purchase proceeds exactly as the standard form POST.
-- **Wallet present, no recipient configured** on the form (`data-web3-recipient`): the account connects, its address is shown, and the standard purchase continues. This is the default state as shipped — a demo connect, not a payment.
-- **Wallet + recipient configured:** the premium is sent as an ETH transaction via `eth_sendTransaction`, the transaction hash is recorded in a hidden `web3TxHash` field, and the form submits.
-- **User rejects in MetaMask:** the purchase is aborted and nothing is submitted.
+- No wallet (`window.ethereum` absent): the purchase proceeds exactly as the standard form POST.
+- Wallet present, no recipient configured on the form (`data-web3-recipient`): the account connects, its address is shown, and the standard purchase continues. This is the default state as shipped — a demo connect, not a payment.
+- Wallet and recipient configured: the premium is sent as an ETH transaction via `eth_sendTransaction`, the transaction hash is recorded in a hidden `web3TxHash` field, and the form submits.
+- User rejects in MetaMask: the purchase is aborted and nothing is submitted.
 
-Honest limits: it talks to the EIP-1193 provider (`window.ethereum`) directly — there is no Web3.js/ethers dependency, no smart contract, and no on-chain verification on the server. The INR→ETH conversion uses a fixed placeholder rate for local/Ganache testing only. Treat this as a working client-side hook for the paper's design, not a production payment integration.
+What it does not do: it talks to the EIP-1193 provider (`window.ethereum`) directly. There is no Web3.js/ethers dependency, no smart contract, and no on-chain verification on the server. The INR→ETH conversion uses a fixed placeholder rate for local/Ganache testing only. Treat this as a working client-side hook for the paper's design, not a production payment integration.
 
 ### Roles
 
@@ -51,7 +51,7 @@ Honest limits: it talks to the EIP-1193 provider (`window.ethereum`) directly �
 | Customer | `customer.jsp` / `login.jsp` / `register.jsp` | Register, log in (Customer ID or email), buy policies, view my policies/details, update info |
 | Admin | `adminlogin.jsp` → `admin.jsp` | Policy CRUD (`add`/`edit`/`delete`, including `editPolicy.jsp`), list customers, list expired-policy purchases |
 
-Passwords are Base64-encoded at rest in this prototype — that is not production hashing. See [SECURITY.md](SECURITY.md); upgrading to BCrypt is tracked in issue #8.
+Passwords are Base64 encoded at rest in this prototype. That is not production hashing. See [SECURITY.md](SECURITY.md); upgrading to BCrypt is tracked in issue #8.
 
 ## Tech stack
 
@@ -123,7 +123,7 @@ insuranceMavenJerseyServer1/
    git clone https://github.com/AnkitCheripally/InsuRisk.git
    cd InsuRisk
    ```
-2. Run the preflight script for your OS — Windows (PowerShell): `.\scripts\setup.ps1` · macOS/Linux: `chmod +x scripts/setup.sh && ./scripts/setup.sh`. It checks your Java/Maven/MySQL setup and helps you create the git-ignored `db.properties`. It is a preflight helper, not a full installer: it does not deploy to Tomcat or start the app. See [`scripts/README.md`](scripts/README.md) for options, including a dry-run mode.
+2. Run the preflight script for your OS, Windows (PowerShell): `.\scripts\setup.ps1` · macOS/Linux: `chmod +x scripts/setup.sh && ./scripts/setup.sh`. It checks your Java/Maven/MySQL setup and helps you create the git-ignored `db.properties`. It is a preflight helper, not a full installer: it does not deploy to Tomcat or start the app. See [`scripts/README.md`](scripts/README.md) for options, including a dry-run mode.
 3. Create the empty database (tables are created by the reflection engine on startup, not by SQL files):
    ```sql
    CREATE DATABASE IF NOT EXISTS insurance_db;
