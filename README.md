@@ -38,11 +38,11 @@ Classic MVC: JSP views, `@WebServlet` controllers, and a Jersey (JAX-RS 1.x) RES
 Requires the MetaMask browser extension: when it is installed, buying a policy automatically opens the MetaMask payment popup for approval; without the extension, the standard purchase flow continues.
 
 - No wallet (`window.ethereum` absent): the purchase proceeds exactly as the standard form POST.
-- Wallet present, no recipient configured on the form (`data-web3-recipient`): the account connects, its address is shown, and the standard purchase continues. This is the default state as shipped — a demo connect, not a payment.
+- Wallet present, no recipient configured on the form (`data-web3-recipient`): the account connects, its address is shown, and the standard purchase continues. This is the default state as shipped, a demo connect, not a payment.
 - Wallet and recipient configured: the premium is sent as an ETH transaction via `eth_sendTransaction`, the transaction hash is recorded in a hidden `web3TxHash` field, and the form submits.
 - User rejects in MetaMask: the purchase is aborted and nothing is submitted.
 
-What it does not do: it talks to the EIP-1193 provider (`window.ethereum`) directly. There is no Web3.js/ethers dependency, no smart contract, and no on-chain verification on the server. The INR→ETH conversion uses a fixed placeholder rate for local/Ganache testing only. Treat this as a working client-side hook for the paper's design, not a production payment integration.
+What it does not do: it talks to the EIP-1193 provider (`window.ethereum`) directly. There is no Web3.js/ethers dependency, no smart contract, and no on-chain verification on the server. The INR→ETH conversion uses a fixed placeholder rate for local/Ganache testing only. It is a client side hook that follows the design in the paper. It is not a production payment integration.
 
 ### Roles
 
@@ -123,7 +123,7 @@ insuranceMavenJerseyServer1/
    git clone https://github.com/AnkitCheripally/InsuRisk.git
    cd InsuRisk
    ```
-2. Run the preflight script for your OS, Windows (PowerShell): `.\scripts\setup.ps1` · macOS/Linux: `chmod +x scripts/setup.sh && ./scripts/setup.sh`. It checks your Java/Maven/MySQL setup and helps you create the git-ignored `db.properties`. It is a preflight helper, not a full installer: it does not deploy to Tomcat or start the app. See [`scripts/README.md`](scripts/README.md) for options, including a dry-run mode.
+2. Run the preflight script for your OS, Windows (PowerShell): `.\scripts\setup.ps1` · macOS/Linux: `chmod +x scripts/setup.sh && ./scripts/setup.sh`. The script checks your setup and helps you create db.properties. You still deploy to Tomcat yourself. See [`scripts/README.md`](scripts/README.md) for options, including a dry-run mode.
 3. Create the empty database (tables are created by the reflection engine on startup, not by SQL files):
    ```sql
    CREATE DATABASE IF NOT EXISTS insurance_db;
@@ -136,22 +136,22 @@ To try the MetaMask hook end-to-end, set `data-web3-recipient` on the buy forms 
 
 ## CI
 
-GitHub Actions ([`.github/workflows/maven-build.yml`](.github/workflows/maven-build.yml)) builds the WAR with Temurin JDK 8 on every push and pull request to `main`. It currently packages with tests skipped (`-DskipTests`) because no automated tests ship yet — the badge above reflects build health, not test coverage.
+GitHub Actions ([`.github/workflows/maven-build.yml`](.github/workflows/maven-build.yml)) builds the WAR with Temurin JDK 8 on every push and pull request to `main`. It currently packages with tests skipped (`-DskipTests`) because no automated tests ship yet. So the badge tells you the build passes. It says nothing about test coverage, because there are no tests yet.
 
 ## Known limitations
 
-- Passwords are Base64-encoded, not hashed. Prototype only; BCrypt upgrade tracked in issue #8.
-- No automated tests yet, despite JUnit being declared in the POM. CI therefore verifies compilation/packaging only.
-- Jersey 1.x is legacy. A modernisation path would be Jersey 2/3 with `jakarta.*`, or Spring Boot — out of scope for this snapshot.
-- No CSRF protection or HTTPS enforcement; session handling is basic, as originally built.
-- The MetaMask hook has no smart contract, no server-side transaction verification, and a placeholder exchange rate. Demo-grade by design.
+- Passwords are Base64 encoded, not hashed. Prototype only. BCrypt upgrade tracked in issue #8.
+- No automated tests yet, despite JUnit being declared in the POM. CI therefore verifies compilation and packaging only.
+- Jersey 1.x is old. Moving to Jersey 2 or 3, or to Spring Boot, is on the list but not done.
+- No CSRF protection or HTTPS enforcement. Session handling is basic, as originally built.
+- The MetaMask hook has no smart contract, no server side transaction verification, and a placeholder exchange rate. It is a demo, and the README says so wherever it matters.
 
 ## Contributing, security, license
 
 - Branches/PRs: see [CONTRIBUTING.md](CONTRIBUTING.md).
-- Vulnerabilities: see [SECURITY.md](SECURITY.md) — please report privately, and never commit secrets.
-- License: **MIT** — see [LICENSE](LICENSE).
+- Vulnerabilities: see [SECURITY.md](SECURITY.md). Please report privately, and never commit secrets.
+- License: MIT. See [LICENSE](LICENSE).
 
 ## Author
 
-Ankit Cheripally — independent project.
+Ankit Cheripally. I built this on my own.
